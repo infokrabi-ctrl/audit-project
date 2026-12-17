@@ -79,7 +79,7 @@ table.fs th{font-weight:bold;text-align:right;border-bottom:1px solid #000;paddi
 .msg.ok{background:#ecfdf5;border:1px solid #a7f3d0}.msg.bad{background:#fef2f2;border:1px solid #fecaca}.msg.warn{background:#fffbeb;border:1px solid #fde68a}
 #printArea{display:none}
 @media print{
- @page{size:A4 portrait;margin:14mm 14mm 14mm 16mm}
+ @page{size:A4 portrait;margin:12mm 14mm 12mm 16mm}
  body{background:#fff;font-size:11pt}
  header.top,nav.tabs,main{display:none!important}
  #printArea{display:block}
@@ -99,6 +99,17 @@ table.fs th{font-weight:bold;text-align:right;border-bottom:1px solid #000;paddi
  a.lnk{color:#000}
  .sign{margin-top:28px;text-align:center;line-height:1.8}
 }
+/* แบบฟอร์มงบการเงินและหมายเหตุ: ฟอนต์ Cordia New */
+.stmt,.note,#printArea{font-family:"Cordia New","CordiaUPC","Angsana New",Tahoma,sans-serif;font-size:16pt;line-height:1.25}
+.stmt .hd,#printArea table.pt>thead td{font-size:18pt;line-height:1.2}
+.stmt .unit,.note .unit,#printArea .unit{font-size:14pt}
+.note h3,#printArea .note h3{font-size:16pt}
+.stmt .small,.note .small,#printArea .small{font-size:14pt}
+.note .p{line-height:1.35}
+.mvc{font-size:13pt}
+#printArea .sign{margin-top:10px!important;line-height:1.45!important;break-inside:avoid;page-break-inside:avoid}
+.stmt table.fs td,.note table.fs td,#printArea table.fs td,#printArea table.fs th,.stmt table.fs th,.note table.fs th{line-height:1.12;padding-top:0;padding-bottom:1px}
+.stmt .chk,.note .chk{font-family:Tahoma,"Segoe UI",sans-serif;font-size:11px}
 </style>
 </head>
 <body>
@@ -627,12 +638,12 @@ function stmtModel(){const N=noteNumbers();const nt=l=>l.note&&N[l.note]?N[l.not
  const pl=[{label:"รายได้",h:true},...plSec("REV"),tot("รวมรายได้","REV"),{label:"ค่าใช้จ่าย",h:true},...plSec("EXP"),tot("รวมค่าใช้จ่าย","EXP"),tot("กำไร (ขาดทุน) ก่อนต้นทุนทางการเงินและภาษีเงินได้","EBIT"),
   ...plSec("FIN").map(r=>({...r,cls:""})),tot("กำไร (ขาดทุน) ก่อนภาษีเงินได้","EBT"),...plSec("TAX").map(r=>({...r,cls:""})),tot("กำไร (ขาดทุน) สุทธิ","NP","gt")];
  return {bs1,bs2,pl};}
-function fsTable(rows,interactive){const [yc,yp]=yearLabels();return `<div class="unit">หน่วย : บาท</div><table class="fs"><colgroup><col><col style="width:64px"><col style="width:132px"><col style="width:132px"></colgroup><tr><th style="text-align:left"></th><th style="text-align:center">หมายเหตุ</th><th>${yc}</th><th>${yp}</th></tr>`+
+function fsTable(rows,interactive){const [yc,yp]=yearLabels();return `<div class="unit">หน่วย : บาท</div><table class="fs"><colgroup><col><col style="width:64px"><col style="width:122px"><col style="width:122px"></colgroup><tr><th style="text-align:left"></th><th style="text-align:center">หมายเหตุ</th><th>${yc}</th><th>${yp}</th></tr>`+
  rows.map(r=>{const c=v=>v==null?"":(interactive&&r.line&&!r.noLink&&typeof v==="number"?`<a class="lnk" data-ls="${esc(r.line)}">${fmt(v)}</a>`:fmt(v));
   const note=r.note?(interactive?`<a class="lnk" data-note="${r.note}">${r.note}</a>`:r.note):"";
   return `<tr class="${r.h?"h":""} ${r.cls==="tot"?"tot":""} ${r.cls==="gt"?"gt":""}"><td class="${r.cls==="i1"?"i1":r.cls==="i2"?"i2":""}">${phHtml(esc(r.label))}</td><td class="nt">${note}</td><td class="n">${c(r.cur)}</td><td class="n">${c(r.prev)}</td></tr>`;}).join("")+`</table>`;}
 function stmtHead(title,asAt){return `<div class="hd">${phHtml(esc(coName()))}<br>${title}<br>${asAt?"ณ วันที่ ":"สำหรับปีสิ้นสุดวันที่ "}${phHtml(esc(periodEndTxt()))}</div>`;}
-function signBlock(){return `<div class="small" style="margin-top:14px">หมายเหตุประกอบงบการเงินเป็นส่วนหนึ่งของงบการเงินนี้</div><div class="sign" style="text-align:center;margin-top:18px;line-height:1.8">ขอรับรองว่ารายการข้างต้นเป็นความจริงและถูกต้องทุกประการ<br><br>ลงชื่อ ....................................................... กรรมการ<br>( ${phHtml(esc(val(S.company.director,"ชื่อกรรมการผู้มีอำนาจลงนามตามหนังสือรับรองบริษัท")))} )</div>`;}
+function signBlock(){return `<div class="small" style="margin-top:14px">หมายเหตุประกอบงบการเงินเป็นส่วนหนึ่งของงบการเงินนี้</div><div class="sign" style="text-align:center;margin-top:12px;line-height:1.5">ขอรับรองว่ารายการข้างต้นเป็นความจริงและถูกต้องทุกประการ<br><br>ลงชื่อ ....................................................... กรรมการ<br>( ${phHtml(esc(val(S.company.director,"ชื่อกรรมการผู้มีอำนาจลงนามตามหนังสือรับรองบริษัท")))} )</div>`;}
 function fsChecks(){const [yc,yp]=yearLabels();const T=C.tot;const out=[];YS.forEach((y,i)=>{const d=r2(T[y].A-T[y].LE);out.push(chk(zero(d),`ปี ${[yc,yp][i]}: รวมสินทรัพย์ ${fmtPlain(T[y].A)} ${zero(d)?"=":"≠"} รวมหนี้สินและส่วนของผู้ถือหุ้น ${fmtPlain(T[y].LE)}${zero(d)?"":` ต่าง ${fmtPlain(d)}`}`));});
  if(C.unmapped.length)out.push(chk(false,`มี ${C.unmapped.length} บัญชียังไม่มีรายการในงบ ยอดยังไม่รวมในงบ`));
  const dr=S.adj.filter(e=>e.draft).length;if(dr)out.push(chk(false,`ร่าง RJE ${dr} รายการยังไม่ได้กดรับ`,true));
@@ -644,10 +655,10 @@ function renderFS(){if(!S.tb.accounts.length){$("#fsChecks").innerHTML=`<div cla
 $("#fsBody").addEventListener("click",e=>{const a=e.target.closest("a.lnk");if(!a)return;if(a.dataset.ls)openLS(a.dataset.ls);if(a.dataset.note)openNote(+a.dataset.note);});
 
 /* ====================== notes render ====================== */
-function noteTable(b,interactive){const [yc,yp]=yearLabels();return `<div class="unit">หน่วย : บาท</div><table class="fs"><colgroup><col><col style="width:132px"><col style="width:132px"></colgroup><tr><th></th><th>${yc}</th><th>${yp}</th></tr>`+b.rows.map(r=>`<tr class="${r.head?"h":""} ${r.tot?"gt":r.sub?"tot":""}"><td class="${r.i?"i1":""}">${phHtml(esc(r.label))}</td><td class="n">${r.head?"":fmt(r.cur)}</td><td class="n">${r.head?"":fmt(r.prev)}</td></tr>`).join("")+`</table>`;}
-function mvTable(b){return `<div class="unit">หน่วย : บาท</div><table class="fs"><colgroup><col><col style="width:118px"><col style="width:90px"><col style="width:90px"><col style="width:118px"></colgroup><tr><th></th><th>${esc(b.cols[0])}</th><th>${esc(b.cols[1])}</th><th>${esc(b.cols[2])}</th><th>${esc(b.cols[3])}</th></tr>`+
- b.rows.map(r=>`<tr><td>${phHtml(esc(r.label))}</td><td class="n">${fmt(r.open)}</td><td class="n" colspan="2" style="text-align:center;font-size:11px">${zero(r.chg)?"-":`เปลี่ยนแปลงสุทธิ ${fmtPlain(r.chg)}`}</td><td class="n">${fmt(r.close)}</td></tr>`).join("")+
- `<tr class="gt"><td>รวม</td><td class="n">${fmt(r2(b.rows.reduce((s,r)=>s+r.open,0)))}</td><td class="n" colspan="2"></td><td class="n">${fmt(r2(b.rows.reduce((s,r)=>s+r.close,0)))}</td></tr><tr><td colspan="5" style="font-size:11px;padding-top:4px">เพิ่มขึ้น / ลดลง: <span class="ph">${esc(b.ph)}</span></td></tr></table>`;}
+function noteTable(b,interactive){const [yc,yp]=yearLabels();return `<div class="unit">หน่วย : บาท</div><table class="fs"><colgroup><col><col style="width:122px"><col style="width:122px"></colgroup><tr><th></th><th>${yc}</th><th>${yp}</th></tr>`+b.rows.map(r=>`<tr class="${r.head?"h":""} ${r.tot?"gt":r.sub?"tot":""}"><td class="${r.i?"i1":""}">${phHtml(esc(r.label))}</td><td class="n">${r.head?"":fmt(r.cur)}</td><td class="n">${r.head?"":fmt(r.prev)}</td></tr>`).join("")+`</table>`;}
+function mvTable(b){return `<div class="unit">หน่วย : บาท</div><table class="fs"><colgroup><col><col style="width:132px"><col style="width:100px"><col style="width:100px"><col style="width:132px"></colgroup><tr><th></th><th>${esc(b.cols[0])}</th><th>${esc(b.cols[1])}</th><th>${esc(b.cols[2])}</th><th>${esc(b.cols[3])}</th></tr>`+
+ b.rows.map(r=>`<tr><td>${phHtml(esc(r.label))}</td><td class="n">${fmt(r.open)}</td><td class="n" colspan="2" class="mvc" style="text-align:center">${zero(r.chg)?"-":`เปลี่ยนแปลงสุทธิ ${fmtPlain(r.chg)}`}</td><td class="n">${fmt(r.close)}</td></tr>`).join("")+
+ `<tr class="gt"><td>รวม</td><td class="n">${fmt(r2(b.rows.reduce((s,r)=>s+r.open,0)))}</td><td class="n" colspan="2"></td><td class="n">${fmt(r2(b.rows.reduce((s,r)=>s+r.close,0)))}</td></tr><tr><td colspan="5" class="mvc" style="padding-top:4px">เพิ่มขึ้น / ลดลง: <span class="ph">${esc(b.ph)}</span></td></tr></table>`;}
 function renderNotes(){if(!S.tb.accounts.length){$("#notesSummary").innerHTML=`<div class="msg warn">ยังไม่มี TB</div>`;$("#notesBody").innerHTML="";return;}
  const {notes}=buildNotes();let warns=0;
  $("#notesBody").innerHTML=notes.map(n=>{const w=noteWarnings(n);warns+=w.length;let phn=0;
